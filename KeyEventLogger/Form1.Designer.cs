@@ -110,10 +110,12 @@ partial class Form1
         Controls.Add(btnStart);
         Controls.Add(lstLog);
         FormBorderStyle = FormBorderStyle.FixedSingle;
+        KeyPreview = true;
         MaximizeBox = false;
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Key Event Logger";
+        KeyDown += Form1_KeyDown;
         ResumeLayout(false);
     }
 
