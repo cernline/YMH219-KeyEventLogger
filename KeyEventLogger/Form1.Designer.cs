@@ -28,11 +28,101 @@ partial class Form1
     /// </summary>
     private void InitializeComponent()
     {
-        this.components = new System.ComponentModel.Container();
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.ClientSize = new System.Drawing.Size(800, 450);
-        this.Text = "Form1";
+        lstLog = new ListBox();
+        btnStart = new Button();
+        btnStop = new Button();
+        btnClear = new Button();
+        btnSave = new Button();
+        lblStatus = new Label();
+        SuspendLayout();
+        //
+        // lstLog
+        //
+        lstLog.Font = new Font("Consolas", 10F);
+        lstLog.FormattingEnabled = true;
+        lstLog.ItemHeight = 15;
+        lstLog.Location = new Point(12, 12);
+        lstLog.Name = "lstLog";
+        lstLog.Size = new Size(380, 424);
+        lstLog.TabIndex = 0;
+        lstLog.TabStop = false;
+        //
+        // btnStart
+        //
+        btnStart.Location = new Point(404, 12);
+        btnStart.Name = "btnStart";
+        btnStart.Size = new Size(104, 32);
+        btnStart.TabIndex = 1;
+        btnStart.TabStop = false;
+        btnStart.Text = "Başlat";
+        btnStart.UseVisualStyleBackColor = true;
+        //
+        // btnStop
+        //
+        btnStop.Location = new Point(404, 50);
+        btnStop.Name = "btnStop";
+        btnStop.Size = new Size(104, 32);
+        btnStop.TabIndex = 2;
+        btnStop.TabStop = false;
+        btnStop.Text = "Durdur";
+        btnStop.UseVisualStyleBackColor = true;
+        //
+        // btnClear
+        //
+        btnClear.Location = new Point(404, 88);
+        btnClear.Name = "btnClear";
+        btnClear.Size = new Size(104, 32);
+        btnClear.TabIndex = 3;
+        btnClear.TabStop = false;
+        btnClear.Text = "Temizle";
+        btnClear.UseVisualStyleBackColor = true;
+        //
+        // btnSave
+        //
+        btnSave.Location = new Point(404, 126);
+        btnSave.Name = "btnSave";
+        btnSave.Size = new Size(104, 32);
+        btnSave.TabIndex = 4;
+        btnSave.TabStop = false;
+        btnSave.Text = "Kaydet";
+        btnSave.UseVisualStyleBackColor = true;
+        //
+        // lblStatus
+        //
+        lblStatus.BorderStyle = BorderStyle.FixedSingle;
+        lblStatus.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        lblStatus.Location = new Point(404, 176);
+        lblStatus.Name = "lblStatus";
+        lblStatus.Size = new Size(104, 32);
+        lblStatus.TabIndex = 5;
+        lblStatus.Text = "Durduruldu";
+        lblStatus.TextAlign = ContentAlignment.MiddleCenter;
+        //
+        // Form1
+        //
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        ClientSize = new Size(520, 450);
+        Controls.Add(lblStatus);
+        Controls.Add(btnSave);
+        Controls.Add(btnClear);
+        Controls.Add(btnStop);
+        Controls.Add(btnStart);
+        Controls.Add(lstLog);
+        FormBorderStyle = FormBorderStyle.FixedSingle;
+        MaximizeBox = false;
+        Name = "Form1";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "Key Event Logger";
+        ResumeLayout(false);
     }
 
     #endregion
+
+    private ListBox lstLog;
+    private Button btnStart;
+    private Button btnStop;
+    private Button btnClear;
+    private Button btnSave;
+    private Label lblStatus;
 }
