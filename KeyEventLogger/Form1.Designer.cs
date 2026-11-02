@@ -56,6 +56,7 @@ partial class Form1
         btnStart.TabStop = false;
         btnStart.Text = "Başlat";
         btnStart.UseVisualStyleBackColor = true;
+        btnStart.Click += btnStart_Click;
         //
         // btnStop
         //
@@ -66,6 +67,7 @@ partial class Form1
         btnStop.TabStop = false;
         btnStop.Text = "Durdur";
         btnStop.UseVisualStyleBackColor = true;
+        btnStop.Click += btnStop_Click;
         //
         // btnClear
         //

@@ -3,6 +3,12 @@ namespace KeyEventLogger;
 public class KeyLogger
 {
     private readonly List<KeyLogEntry> entries = new List<KeyLogEntry>();
+    private bool isRecording;
+
+    public bool IsRecording
+    {
+        get { return isRecording; }
+    }
 
     public List<KeyLogEntry> Entries
     {
@@ -14,5 +20,15 @@ public class KeyLogger
         KeyLogEntry entry = new KeyLogEntry(keyName, DateTime.Now);
         entries.Add(entry);
         return entry;
+    }
+
+    public void Start()
+    {
+        isRecording = true;
+    }
+
+    public void Stop()
+    {
+        isRecording = false;
     }
 }
