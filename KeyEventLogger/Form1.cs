@@ -37,6 +37,13 @@ public partial class Form1 : Form
         lstLog.Focus();
     }
 
+    private void btnClear_Click(object? sender, EventArgs e)
+    {
+        logger.Clear();
+        lstLog.Items.Clear();
+        lstLog.Focus();
+    }
+
     private void UpdateStatus()
     {
         if (logger.IsRecording)

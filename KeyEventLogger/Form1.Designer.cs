@@ -78,6 +78,7 @@ partial class Form1
         btnClear.TabStop = false;
         btnClear.Text = "Temizle";
         btnClear.UseVisualStyleBackColor = true;
+        btnClear.Click += btnClear_Click;
         //
         // btnSave
         //

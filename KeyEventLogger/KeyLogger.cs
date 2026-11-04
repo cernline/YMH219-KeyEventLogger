@@ -10,7 +10,7 @@ public class KeyLogger
         get { return isRecording; }
     }
 
-    public List<KeyLogEntry> Entries
+    public IReadOnlyList<KeyLogEntry> Entries
     {
         get { return entries; }
     }
@@ -20,6 +20,11 @@ public class KeyLogger
         KeyLogEntry entry = new KeyLogEntry(keyName, DateTime.Now);
         entries.Add(entry);
         return entry;
+    }
+
+    public void Clear()
+    {
+        entries.Clear();
     }
 
     public void Start()
