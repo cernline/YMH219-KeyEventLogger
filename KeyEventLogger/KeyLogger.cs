@@ -15,6 +15,38 @@ public class KeyLogger
         get { return entries; }
     }
 
+    public int TotalCount
+    {
+        get { return entries.Count; }
+    }
+
+    public string GetMostFrequentKey()
+    {
+        Dictionary<string, int> counts = new Dictionary<string, int>();
+        string mostKey = "-";
+        int mostCount = 0;
+
+        foreach (KeyLogEntry entry in entries)
+        {
+            if (counts.ContainsKey(entry.KeyName))
+            {
+                counts[entry.KeyName]++;
+            }
+            else
+            {
+                counts[entry.KeyName] = 1;
+            }
+
+            if (counts[entry.KeyName] > mostCount)
+            {
+                mostCount = counts[entry.KeyName];
+                mostKey = entry.KeyName;
+            }
+        }
+
+        return mostKey;
+    }
+
     public KeyLogEntry Add(string keyName)
     {
         KeyLogEntry entry = new KeyLogEntry(keyName, DateTime.Now);

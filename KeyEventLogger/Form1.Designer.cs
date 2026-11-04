@@ -34,6 +34,7 @@ partial class Form1
         btnClear = new Button();
         btnSave = new Button();
         lblStatus = new Label();
+        lblStats = new Label();
         SuspendLayout();
         //
         // lstLog
@@ -102,11 +103,20 @@ partial class Form1
         lblStatus.Text = "Durduruldu";
         lblStatus.TextAlign = ContentAlignment.MiddleCenter;
         //
+        // lblStats
+        //
+        lblStats.Location = new Point(404, 224);
+        lblStats.Name = "lblStats";
+        lblStats.Size = new Size(104, 60);
+        lblStats.TabIndex = 6;
+        lblStats.Text = "Toplam: 0\nEn sık: -";
+        //
         // Form1
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(520, 450);
+        Controls.Add(lblStats);
         Controls.Add(lblStatus);
         Controls.Add(btnSave);
         Controls.Add(btnClear);
@@ -131,4 +141,5 @@ partial class Form1
     private Button btnClear;
     private Button btnSave;
     private Label lblStatus;
+    private Label lblStats;
 }

@@ -8,6 +8,7 @@ public partial class Form1 : Form
     {
         InitializeComponent();
         UpdateStatus();
+        UpdateStats();
     }
 
     private void Form1_KeyDown(object? sender, KeyEventArgs e)
@@ -21,6 +22,7 @@ public partial class Form1 : Form
         KeyLogEntry entry = logger.Add(e.KeyCode.ToString());
         lstLog.Items.Add(entry.ToString());
         lstLog.TopIndex = lstLog.Items.Count - 1;
+        UpdateStats();
     }
 
     private void btnStart_Click(object? sender, EventArgs e)
@@ -41,6 +43,7 @@ public partial class Form1 : Form
     {
         logger.Clear();
         lstLog.Items.Clear();
+        UpdateStats();
         lstLog.Focus();
     }
 
@@ -73,6 +76,11 @@ public partial class Form1 : Form
         }
 
         lstLog.Focus();
+    }
+
+    private void UpdateStats()
+    {
+        lblStats.Text = "Toplam: " + logger.TotalCount + "\nEn sık: " + logger.GetMostFrequentKey();
     }
 
     private void UpdateStatus()
