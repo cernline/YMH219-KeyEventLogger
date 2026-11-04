@@ -89,6 +89,7 @@ partial class Form1
         btnSave.TabStop = false;
         btnSave.Text = "Kaydet";
         btnSave.UseVisualStyleBackColor = true;
+        btnSave.Click += btnSave_Click;
         //
         // lblStatus
         //

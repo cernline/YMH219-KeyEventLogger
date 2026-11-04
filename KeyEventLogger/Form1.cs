@@ -44,6 +44,37 @@ public partial class Form1 : Form
         lstLog.Focus();
     }
 
+    private void btnSave_Click(object? sender, EventArgs e)
+    {
+        if (logger.Entries.Count == 0)
+        {
+            MessageBox.Show("Kaydedilecek tuş kaydı yok.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            lstLog.Focus();
+            return;
+        }
+
+        using (SaveFileDialog dialog = new SaveFileDialog())
+        {
+            dialog.Filter = "Metin dosyası|*.txt";
+            dialog.FileName = "tus_kayitlari.txt";
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    logger.SaveToFile(dialog.FileName);
+                    MessageBox.Show("Kayıtlar dosyaya kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Dosya kaydedilemedi: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        lstLog.Focus();
+    }
+
     private void UpdateStatus()
     {
         if (logger.IsRecording)

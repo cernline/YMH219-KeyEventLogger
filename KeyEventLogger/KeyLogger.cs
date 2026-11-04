@@ -27,6 +27,17 @@ public class KeyLogger
         entries.Clear();
     }
 
+    public void SaveToFile(string path)
+    {
+        using (StreamWriter writer = new StreamWriter(path))
+        {
+            foreach (KeyLogEntry entry in entries)
+            {
+                writer.WriteLine(entry.ToString());
+            }
+        }
+    }
+
     public void Start()
     {
         isRecording = true;
